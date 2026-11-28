@@ -352,9 +352,7 @@ config :bonfire, Bonfire.Web.Views.HomeLive,
   widgets: [
     main: [
       :intro,
-      :mods,
-      :community_links,
-      :community_rules,
+      # the community links are in the footer on every guest page, and on About
       :instance_pinned,
       :groups,
       :feed
