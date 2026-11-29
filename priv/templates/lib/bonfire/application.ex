@@ -31,6 +31,8 @@ defmodule Bonfire.Application do
       [
         # Metrics
         Bonfire.Common.Telemetry.Metrics,
+        # Vault that encrypts the secrets stored in the database
+        Bonfire.Common.Vault,
         # Rate limiter
         rate_limiter(),
         # Database
