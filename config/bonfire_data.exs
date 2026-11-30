@@ -1604,5 +1604,5 @@ config :bonfire_payments, Bonfire.Payments.GatewayCustomer,
 config :bonfire_payments, Bonfire.Payments.GatewayAccount,
   code:
     (quote do
-       unquote_splicing(common.([:caretaker]))
+       (unquote_splicing(common.([:caretaker])))
      end)
