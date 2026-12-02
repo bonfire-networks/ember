@@ -1191,7 +1191,8 @@ config :bonfire_gatherings, Bonfire.Gatherings.Event,
 for rsvp <- [
       Bonfire.Gatherings.RSVP.Going,
       Bonfire.Gatherings.RSVP.Interested,
-      Bonfire.Gatherings.RSVP.NotGoing
+      Bonfire.Gatherings.RSVP.NotGoing,
+      Bonfire.Gatherings.RSVP.Invited
     ] do
   config :bonfire_gatherings, rsvp,
     code:
