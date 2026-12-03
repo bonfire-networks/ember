@@ -13,6 +13,28 @@ defmodule Bonfire.Web.Views.HomeLive do
   on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}
   on_mount {__MODULE__, :pre_mount}
 
+  # the guest Home's widgets, as the site design Studio and the instance's Widgets page save them (`Bonfire.UI.Common.Widgets.LiveHandler`); keys built at runtime, so declared here rather than where they're read (`Bonfire.UI.Common.Widgets.offered/3`)
+  Settings.declare_key([Bonfire.Web.Views.HomeLive, :include, :*],
+    category: :home,
+    name: l("Show this widget on the guest Home"),
+    scopes: [:user, :instance],
+    type: :boolean
+  )
+
+  Settings.declare_key([Bonfire.Web.Views.HomeLive, :area, :*],
+    category: :home,
+    name: l("Where this widget sits on the guest Home"),
+    scopes: [:user, :instance],
+    type: :atom
+  )
+
+  Settings.declare_key([:ui, :widget_order, :home_main_widgets],
+    category: :home,
+    name: l("Order of the guest Home's widgets"),
+    scopes: [:user, :instance],
+    type: :map
+  )
+
   def on_mount(:pre_mount, _params, _session, socket) do
     if current_user = current_user_or_id(socket) do
       debug("redir to user dashboard")
