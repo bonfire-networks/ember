@@ -368,7 +368,7 @@ defmodule Bonfire.Application do
   end
 
   def maybe_add_sentry_pool(pool_config) do
-    case Bonfire.Common.Extend.extension_enabled?(:sentry) and Sentry.Config.dsn() do
+    case Bonfire.Common.Errors.maybe_sentry_dsn() do
       dsn when is_binary(dsn) ->
         Map.put(pool_config, dsn, size: 50)
 

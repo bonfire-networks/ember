@@ -135,7 +135,8 @@ defmodule Bonfire.RuntimeConfig do
         delete: delete_object
       ]
 
-    ## PAGES
+    ## PAGES (only if the extension is part of this build, to avoid warnings about configuring an app that is not available)
+    if :code.lib_dir(:bonfire_pages) != {:error, :bad_name} do
     config :bonfire_pages, Bonfire.Pages,
       epics: [
         create: [
@@ -227,6 +228,7 @@ defmodule Bonfire.RuntimeConfig do
           # {Bonfire.Tags.Acts.AutoBoost, @section_act_opts}
         ]
       ]
+    end
 
     # NOTE: the Question creation epic (config :bonfire_poll, Bonfire.Poll.Questions, epics: [...])
     # is owned by `Bonfire.Poll.RuntimeConfig` in extensions/bonfire_poll/lib/runtime_config.ex
