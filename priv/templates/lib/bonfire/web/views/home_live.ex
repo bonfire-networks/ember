@@ -17,21 +17,21 @@ defmodule Bonfire.Web.Views.HomeLive do
   Settings.declare_key([Bonfire.Web.Views.HomeLive, :include, :*],
     category: :home,
     name: l("Show this widget on the guest Home"),
-    scopes: [:user, :instance],
+    scopes: [:instance],
     type: :boolean
   )
 
   Settings.declare_key([Bonfire.Web.Views.HomeLive, :area, :*],
     category: :home,
     name: l("Where this widget sits on the guest Home"),
-    scopes: [:user, :instance],
+    scopes: [:instance],
     type: :atom
   )
 
   Settings.declare_key([:ui, :widget_order, :home_main_widgets],
     category: :home,
     name: l("Order of the guest Home's widgets"),
-    scopes: [:user, :instance],
+    scopes: [:instance],
     type: :map
   )
 
