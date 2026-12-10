@@ -438,8 +438,12 @@ config :bonfire, Oban,
            []
          end ++
          if Bonfire.Common.Extend.extension_enabled?(:bonfire_gatherings) do
-           # events that ended long ago leave the search index
-           [{"@daily", Bonfire.Gatherings.Workers.UnindexEnded, max_attempts: 1}]
+           [
+             # events that ended long ago leave the search index
+             {"@daily", Bonfire.Gatherings.Workers.UnindexEnded, max_attempts: 1},
+             # and the day's ended events leave the upcoming events embed
+             {"@daily", Bonfire.Gatherings.Workers.BustUpcomingEmbed, max_attempts: 1}
+           ]
          else
            []
          end ++
