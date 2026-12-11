@@ -1487,7 +1487,7 @@ config :bonfire_valueflows, ValueFlows.EconomicResource,
        # mixins
        unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
        # multimixins
-       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes, :media]))
        # has
        unquote_splicing(common.([:direct_replies]))
      end)
@@ -1498,7 +1498,7 @@ config :bonfire_valueflows, ValueFlows.Knowledge.ResourceSpecification,
        # mixins
        unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
        # multimixins
-       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes, :media]))
        # has
        unquote_splicing(common.([:direct_replies]))
      end)
@@ -1531,7 +1531,7 @@ config :bonfire_valueflows, ValueFlows.Planning.Intent,
        # mixins
        unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
        # multimixins
-       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes, :media]))
        # has
        unquote_splicing(common.([:direct_replies]))
      end)
@@ -1581,6 +1581,61 @@ config :bonfire_valueflows, ValueFlows.ProposalList,
      end)
 
 config :bonfire_valueflows, ValueFlows.AgreementBundle,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.Plan,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.Recipe,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.RecipeProcess,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.RecipeFlow,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.RecipeExchange,
   code:
     (quote do
        # mixins
