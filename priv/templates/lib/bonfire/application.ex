@@ -54,7 +54,7 @@ defmodule Bonfire.Application do
              end}
         ),
         Needle.Tables,
-        # the config/settings registry, built before the endpoint takes requests so no visit or `Settings.set` waits for its scan of every module
+        # the config/settings registry, built before the endpoint takes requests so no visit or `Settings.set` waits for its scan of every module, and so `LoadInstanceConfig` can write the declared keys' env defaults
         Bonfire.Common.ConfigSettingsRegistry,
         Bonfire.Common.Settings.LoadInstanceConfig,
         # one-shot startup tasks registered by any extension (e.g. recording per-instance ID cutoffs, one-off data rollouts), runs after LoadInstanceConfig so instance Settings are in Config, and off the boot-blocking path (see `Bonfire.Common.StartupTasks`)
