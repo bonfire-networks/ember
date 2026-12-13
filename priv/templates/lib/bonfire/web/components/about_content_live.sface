@@ -26,7 +26,7 @@
   </section>
 
   <section
-    :if={Config.get([Bonfire.Web.Views.AboutLive, :include, :preferences], true)}
+    :if={show_defaults?()}
     id="community-defaults"
     class={"border-t border-base-content/15 px-(--stream-content-padding) pt-6", "pb-10 sm:pb-12": @sheet}
   >
