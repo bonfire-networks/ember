@@ -21,7 +21,7 @@ defmodule Bonfire.Web.Views.AboutLive do
        ]
      )
      |> assign(Bonfire.UI.Common.GuestBoardLive.layout_assigns(is_guest?))
-     # members get no page header either
-     |> assign(no_header: true)}
+     # members get no page header either, except on phones, for its menu button
+     |> assign(no_header: if(is_guest?, do: true, else: :desktop))}
   end
 end
