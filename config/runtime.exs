@@ -447,6 +447,12 @@ config :bonfire, Oban,
          else
            []
          end ++
+         if Bonfire.Common.Extend.extension_enabled?(:bonfire_social) do
+           # restarts the wake-up of the links kept in sync (`Bonfire.Social.Import.SubscriptionsTick`) if its chain was lost
+           [{"@daily", Bonfire.Social.Import.SubscriptionsTick, max_attempts: 1}]
+         else
+           []
+         end ++
          if Bonfire.Common.Extend.extension_enabled?(:bonfire_wordpress) do
            # posts gone from an imported WordPress site are hidden, checked as often as `[:bonfire_wordpress, :removal_check_every]` says (a day by default)
            [{"@hourly", Bonfire.WordPress.RemovalCheck, max_attempts: 1}]
