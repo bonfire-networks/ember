@@ -13,23 +13,23 @@ defmodule Bonfire.Web.Views.HomeLive do
   on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}
   on_mount {__MODULE__, :pre_mount}
 
-  # the guest Home's widgets, as the site design Studio and the instance's Widgets page save them (`Bonfire.UI.Common.Widgets.LiveHandler`); keys built at runtime, so declared here rather than where they're read (`Bonfire.UI.Common.Widgets.offered/3`)
+  # the guest Home's widgets, as the site design Studio and the instance's Widgets page save them (`Bonfire.UI.Common.Widgets.LiveHandler`); keys built at runtime, so declared here rather than where they're read (`Bonfire.UI.Common.Widgets.offered/3`); filed under the Site design link page, where the Studio edits them, as they have no fields of their own for a generated page
   Settings.declare_key([Bonfire.Web.Views.HomeLive, :include, :*],
-    category: :home,
+    category: :look_site_design,
     name: l("Show this widget on the guest Home"),
     scopes: [:instance],
     type: :boolean
   )
 
   Settings.declare_key([Bonfire.Web.Views.HomeLive, :area, :*],
-    category: :home,
+    category: :look_site_design,
     name: l("Where this widget sits on the guest Home"),
     scopes: [:instance],
     type: :atom
   )
 
   Settings.declare_key([:ui, :widget_order, :home_main_widgets],
-    category: :home,
+    category: :look_site_design,
     name: l("Order of the guest Home's widgets"),
     scopes: [:instance],
     type: :map
