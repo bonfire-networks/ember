@@ -53,6 +53,8 @@ defmodule Bonfire.Application do
                )
              end}
         ),
+        # right after the migrator, so it sees the migrated database: disables the modules whose tables are missing (eg. after a failed migration), before anything is served
+        if(@repo_module, do: Bonfire.Common.Repo.MissingTables),
         Needle.Tables,
         # the config/settings registry, built before the endpoint takes requests so no visit or `Settings.set` waits for its scan of every module, and so `LoadInstanceConfig` can write the declared keys' env defaults
         Bonfire.Common.ConfigSettingsRegistry,
