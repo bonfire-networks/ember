@@ -5,8 +5,8 @@ defmodule Bonfire.Web.Components.AboutContentLive do
   @doc "Render as a sheet on the guest board (guests) rather than a column in the signed-in layout."
   prop sheet, :boolean, default: false
 
-  @doc "About's widgets: the moderators, the rules and the community links."
-  def widgets, do: Bonfire.UI.Common.Widgets.by_ids([:mods, :community_rules, :community_links])
+  @doc "The page's main widgets, from `Bonfire.UI.Common.Widgets.for_place/2`."
+  prop widgets, :list, default: []
 
   @doc "Whether the About page shows the instance's defaults for members (its digital space); on unless the instance turned it off."
   def show_defaults?,

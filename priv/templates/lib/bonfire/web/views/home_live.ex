@@ -76,13 +76,14 @@ defmodule Bonfire.Web.Views.HomeLive do
        home_widgets: Bonfire.UI.Common.Widgets.for_place({__MODULE__, :main}, nil),
        selected_tab: :home,
        page_title: app,
-       sidebar_widgets: [
-         guests: [
-           secondary: [
-             #  {Bonfire.UI.Common.WidgetCommunityLinksLive, [links: links]}
-           ]
-         ]
-       ],
+       # TODO: remove, as the guest board has no sidebar (`GuestBoardLive.layout_assigns/1`)
+       #  sidebar_widgets: [
+       #    guests: [
+       #      secondary: [
+       #        {Bonfire.UI.Common.WidgetCommunityLinksLive, [links: links]}
+       #      ]
+       #    ]
+       #  ],
        #  changelog: @changelog,
        error: nil
      )

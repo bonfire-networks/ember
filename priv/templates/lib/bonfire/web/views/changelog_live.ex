@@ -4,7 +4,11 @@ defmodule Bonfire.Web.Views.ChangelogLive do
   """
   use Bonfire.UI.Common.Web, :surface_live_view
 
-  @changelog File.read("#{Config.get(:project_path, "../..")}/docs/CHANGELOG.md")
+  # without the licence comment at the top of the file: text that starts with `<` is taken for HTML, so its markdown would be shown unconverted
+  @changelog (with {:ok, text} <-
+                     File.read("#{Config.get(:project_path, "../..")}/docs/CHANGELOG.md") do
+                {:ok, String.replace(text, ~r/\A\s*<!--.*?-->\s*/s, "")}
+              end)
 
   on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}
 

@@ -17,7 +17,7 @@
   <section data-widget-place class="mt-8">
     <Bonfire.UI.Common.WidgetsLive
       id="about_main_widgets"
-      widgets={widgets()}
+      widgets={@widgets}
       showing_within={:main}
       reorderable={false}
       use_saved_order={false}
