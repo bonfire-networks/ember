@@ -86,10 +86,11 @@ defmodule Bonfire.Web.Router.Routes do
       scope "/" do
         pipe_through(:browser)
 
-        if !module_exists?(Bonfire.UI.Groups),
+        # `module_available?` and not `module_exists?`, which also says yes to a missing module when the compiler is in a deadlock, as it can be while compiling the router, and these routes were then left out. Both UIs are dependencies, so they're compiled before this
+        if !module_available?(Bonfire.UI.Groups),
           do: live("/&:username", Bonfire.UI.Me.CharacterLive, as: :group)
 
-        if !module_exists?(Bonfire.UI.Topics),
+        if !module_available?(Bonfire.UI.Topics),
           do: live("/+:username", Bonfire.UI.Me.CharacterLive, as: Bonfire.Classify.Category)
       end
 

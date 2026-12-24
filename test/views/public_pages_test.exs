@@ -168,6 +168,9 @@ defmodule Bonfire.Web.Views.PublicPagesTest do
         sidebar: [:wishes, :popular_topics]
       )
 
+      # the widgets a flavour shows on every page sit in the same sidebar, under About's own
+      Process.put([:bonfire_ui_common, Bonfire.UI.Common.LayoutLive, :widgets], [])
+
       Process.put(
         [:bonfire_ui_common, Bonfire.UI.Common.WidgetFeedbackLive, :url],
         "https://wishes.example.local/form"
