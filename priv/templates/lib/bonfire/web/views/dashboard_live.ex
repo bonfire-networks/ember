@@ -9,7 +9,11 @@ defmodule Bonfire.Web.Views.DashboardLive do
 
   # on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.UserRequired]}
   # TEMP: for testing native app
-  on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}
+  on_mount {LivePlugs,
+            [
+              Bonfire.UI.Me.LivePlugs.LoadCurrentUser,
+              Bonfire.UI.Me.LivePlugs.OfferInstanceSetup
+            ]}
 
   # declared so the saved order is found after a restart. No `scopes:`: with `:user`, members would get an empty "Widgets" settings page
   Settings.declare_key([:ui, :widget_order, :dashboard_main_widgets],
